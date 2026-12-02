@@ -34,8 +34,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}>
+      <head />
       <body>
-        <ThemeProvider><SiteHeader /><EntranceMotion>{children}<SiteFooter /></EntranceMotion></ThemeProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <SiteHeader />
+          <EntranceMotion>{children}<SiteFooter /></EntranceMotion>
+        </ThemeProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       </body>
     </html>
