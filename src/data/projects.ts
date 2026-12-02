@@ -1,7 +1,7 @@
+import { githubSnapshot, leetcodeSnapshot } from "@/data/activity-snapshots";
 import type { ProjectCaseStudy, ProofMetric } from "@/types/portfolio";
 
 export const profile = {
-  name: "Kushagra Saxena",
   initials: "KS",
   email: "kushagrasaxena0210@gmail.com",
   location: "Delhi, India",
@@ -14,7 +14,6 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: "dsa-revision-tracker",
     title: "DSA Revision Tracker",
-    eyebrow: "01 / Systems for deliberate practice",
     summary:
       "A full-stack revision system that turns solved problems into a timezone-safe, spaced-repetition queue.",
     role: "Product engineering, architecture, backend, frontend and tests",
@@ -27,6 +26,8 @@ export const projects: ProjectCaseStudy[] = [
     liveEnabled: true,
     image: "/projects/dsa-tracker.png",
     imageAlt: "DSA Revision Tracker login screen",
+    imageWidth: 800,
+    imageHeight: 800,
     accent: "#315efb",
     metrics: [
       { label: "Revision steps", value: "6" },
@@ -37,7 +38,6 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: "raahsathi",
     title: "RaahSathi",
-    eyebrow: "02 / Public-service workflow",
     summary:
       "A bilingual RTO service platform with durable applications, identity recovery, payments, appointments and waitlists.",
     role: "Authentication, service workflows, data model, API contracts and testing",
@@ -50,6 +50,8 @@ export const projects: ProjectCaseStudy[] = [
     liveEnabled: true,
     image: "/projects/raahsathi.png",
     imageAlt: "RaahSathi services interface",
+    imageWidth: 1440,
+    imageHeight: 960,
     accent: "#ef8d55",
     metrics: [
       { label: "My commits", value: "13" },
@@ -60,7 +62,6 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: "aqi-predictor",
     title: "AQI Predictor",
-    eyebrow: "03 / Applied machine learning",
     summary:
       "An independent Streamlit workbench for exploring air-quality data and comparing regression models without overstating results.",
     role: "Data pipeline, model experiments, interface and deployment hardening",
@@ -72,6 +73,8 @@ export const projects: ProjectCaseStudy[] = [
     liveEnabled: false,
     image: "/projects/aqi-predictor.svg",
     imageAlt: "AQI Predictor model comparison diagram",
+    imageWidth: 1600,
+    imageHeight: 900,
     accent: "#5b8c72",
     metrics: [
       { label: "Models compared", value: "4" },
@@ -84,14 +87,14 @@ export const projects: ProjectCaseStudy[] = [
 export const proofMetrics: ProofMetric[] = [
   {
     label: "GitHub",
-    value: "132 contributions",
-    detail: "39 active days in 2026",
+    value: `${githubSnapshot.total} contributions`,
+    detail: `${githubSnapshot.activeDays} active days in ${githubSnapshot.year}`,
     href: profile.github,
   },
   {
     label: "LeetCode",
-    value: "290 solved",
-    detail: "134 easy · 133 medium · 23 hard",
+    value: `${leetcodeSnapshot.total} solved`,
+    detail: "",
     href: profile.leetcode,
   },
   {

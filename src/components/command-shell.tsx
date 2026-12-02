@@ -26,7 +26,7 @@ export function CommandShell() {
 
   return (
     <>
-      <button className="command-trigger" type="button" onClick={show} aria-label="Open command palette">
+      <button className="command-trigger" type="button" onClick={show} aria-label="Quick find, open command palette">
         <Search size={14} aria-hidden="true" /><span>Quick find</span><kbd>⌘K</kbd>
       </button>
       {loaded ? <LazyCommandMenu open={open} onOpenChange={setOpen} /> : null}

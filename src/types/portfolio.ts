@@ -12,6 +12,8 @@ export interface ActivitySummary {
   profileUrl: string;
   total: number;
   totalLabel: string;
+  year: number;
+  highestContestRating?: number;
   activeDays: number;
   streak?: number;
   breakdown?: Array<{ label: string; value: number }>;
@@ -40,7 +42,6 @@ export interface CommandAction {
 export interface ProjectCaseStudy {
   slug: "dsa-revision-tracker" | "raahsathi" | "aqi-predictor";
   title: string;
-  eyebrow: string;
   summary: string;
   role: string;
   ownership: "Solo" | "Collaborative" | "Independent";
@@ -52,6 +53,8 @@ export interface ProjectCaseStudy {
   liveEnabled: boolean;
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   accent: string;
   metrics: Array<{ label: string; value: string }>;
 }

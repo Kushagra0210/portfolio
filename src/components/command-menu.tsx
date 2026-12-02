@@ -1,7 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
-import { ArrowUpRight, Check, Clipboard, Code2, Home, Keyboard, Mail, Moon, Search, Sun, UserRound } from "lucide-react";
+import { ArrowUpRight, Check, Clipboard, Code2, Home, Keyboard, Mail, Moon, Search, Sun, UserRound, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useMemo, useState } from "react";
 import { profile } from "@/data/projects";
@@ -66,7 +66,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
       <div className="command-input-wrap">
         <Search size={16} aria-hidden="true" />
         <Command.Input autoFocus placeholder="Type a command or search…" className="command-input" />
-        <kbd>Esc</kbd>
+        <button className="command-close" type="button" onClick={() => onOpenChange(false)} aria-label="Close search"><X size={18} aria-hidden="true" /></button>
       </div>
       <Command.List className="command-list">
         <Command.Empty className="command-empty">No matching action.</Command.Empty>

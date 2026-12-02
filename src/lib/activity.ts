@@ -14,6 +14,7 @@ const githubResponseSchema = z.object({
 
 const leetcodeResponseSchema = z.object({
   data: z.object({
+    userContestRankingHistory: z.array(z.object({ attended: z.boolean(), rating: z.number() })).nullable().optional(),
     matchedUser: z.object({
       userCalendar: z.object({
         streak: z.number(),
@@ -55,15 +56,17 @@ export function normalizeGitHubDays(days: Array<{ date: string; count: number; l
   }));
 }
 
-const fetchGitHub = unstable_cache(async (): Promise<ActivitySummary> => {
+const fetchGitHub = unstable_cache(async (year: number): Promise<ActivitySummary> => {
   try {
-    const response = await fetch("https://github-contributions-api.jogruber.de/v4/Kushagra0210?y=2026", { signal: AbortSignal.timeout(6000) });
+    const response = await fetch(`https://github-contributions-api.jogruber.de/v4/Kushagra0210?y=${year}`, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) throw new Error(`GitHub activity returned ${response.status}`);
     const data = githubResponseSchema.parse(await response.json());
     const days = normalizeGitHubDays(data.contributions);
     return {
       ...githubSnapshot,
-      total: data.total["2026"] ?? days.reduce((sum, day) => sum + day.count, 0),
+      year,
+      totalLabel: `contributions in ${year}`,
+      total: data.total[String(year)] ?? days.reduce((sum, day) => sum + day.count, 0),
       activeDays: days.filter((day) => day.count > 0).length,
       days,
       source: "live",
@@ -72,25 +75,29 @@ const fetchGitHub = unstable_cache(async (): Promise<ActivitySummary> => {
   } catch {
     return githubSnapshot;
   }
-}, ["github-activity-2026"], { revalidate: 86400 });
+}, ["github-activity"], { revalidate: 3600 });
 
-const fetchLeetCode = unstable_cache(async (): Promise<ActivitySummary> => {
+const fetchLeetCode = unstable_cache(async (year: number): Promise<ActivitySummary> => {
   try {
     const response = await fetch("https://leetcode.com/graphql", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        query: `query userProfileCalendar($username: String!, $year: Int) { matchedUser(username: $username) { userCalendar(year: $year) { streak totalActiveDays submissionCalendar } submitStatsGlobal { acSubmissionNum { difficulty count submissions } } } }`,
-        variables: { username: "kushagra0210", year: 2026 },
+        query: `query userProfileCalendar($username: String!, $year: Int) { matchedUser(username: $username) { userCalendar(year: $year) { streak totalActiveDays submissionCalendar } submitStatsGlobal { acSubmissionNum { difficulty count submissions } } } userContestRankingHistory(username: $username) { attended rating } }`,
+        variables: { username: "kushagra0210", year },
       }),
       signal: AbortSignal.timeout(6000),
     });
     if (!response.ok) throw new Error(`LeetCode returned ${response.status}`);
-    const data = leetcodeResponseSchema.parse(await response.json()).data.matchedUser;
+    const result = leetcodeResponseSchema.parse(await response.json()).data;
+    const data = result.matchedUser;
+    const ratings = result.userContestRankingHistory?.filter((contest) => contest.attended).map((contest) => contest.rating) ?? [];
     const solved = data.submitStatsGlobal.acSubmissionNum;
     const all = solved.find((item) => item.difficulty === "All");
     return {
       ...leetcodeSnapshot,
+      year,
+      highestContestRating: ratings.length ? Math.round(Math.max(...ratings)) : undefined,
       total: all?.count ?? leetcodeSnapshot.total,
       activeDays: data.userCalendar.totalActiveDays,
       streak: data.userCalendar.streak,
@@ -102,8 +109,9 @@ const fetchLeetCode = unstable_cache(async (): Promise<ActivitySummary> => {
   } catch {
     return leetcodeSnapshot;
   }
-}, ["leetcode-activity-2026"], { revalidate: 86400 });
+}, ["leetcode-activity"], { revalidate: 3600 });
 
 export async function getActivity(): Promise<[ActivitySummary, ActivitySummary]> {
-  return Promise.all([fetchGitHub(), fetchLeetCode()]);
+  const year = new Date().getUTCFullYear();
+  return Promise.all([fetchGitHub(year), fetchLeetCode(year)]);
 }

@@ -33,7 +33,6 @@ export default async function CaseStudyPage({ params }: Props) {
     <main id="content" className="case-page">
       <header className="case-hero shell">
         <Link href="/#work" className="back-link"><ArrowLeft size={14} aria-hidden="true" />Selected work</Link>
-        <p className="eyebrow">{project.eyebrow}</p>
         <h1>{project.title}</h1>
         <p className="case-dek">{project.summary}</p>
         <dl className="case-facts">

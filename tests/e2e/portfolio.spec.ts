@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("homepage presents recruiter-first evidence and working routes", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("reliable systems");
-  await expect(page.getByText("290 solved", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("I build tools for everyday problems.");
+  await expect(page.locator(".proof-strip").getByText(/^\d+ solved$/)).toBeVisible();
   await expect(page.getByText("8.86 CGPA", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Read DSA Revision Tracker case study" }).click();
   await expect(page).toHaveURL(/\/work\/dsa-revision-tracker$/);
@@ -34,11 +34,12 @@ test("command palette supports keyboard navigation and theme switching", async (
 test("copy email and activity tooltips work", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.getByRole("button", { name: "Copy email" }).click();
-  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  await page.keyboard.press("Control+k");
+  await page.getByRole("option", { name: "Copy email" }).click();
+  await expect(page.locator(".command-status")).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("kushagrasaxena0210@gmail.com");
-  const activityCell = page.locator(".activity-card.github .heatmap .active-day title").first();
-  await expect(activityCell).toContainText("contributions");
+  const activityCell = page.locator(".activity-card.github img[alt*='contributions']").first();
+  await expect(activityCell).toHaveAttribute("alt", /contributions/);
 });
 
 test("project cards remain usable on mobile", async ({ page }) => {
@@ -46,5 +47,11 @@ test("project cards remain usable on mobile", async ({ page }) => {
   await page.goto("/#work");
   await expect(page.locator(".project-card")).toHaveCount(3);
   await expect(page.getByRole("link", { name: "Read RaahSathi case study" })).toBeVisible();
-  await expect(page.locator("body")).not.toHaveCSS("overflow-x", "scroll");
+  const menu = page.getByRole("button", { name: "Open navigation" });
+  await menu.click();
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByText("Work", { exact: true }).focus();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
