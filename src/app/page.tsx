@@ -43,7 +43,7 @@ export default function Home() {
 
       <section className="section activity-section" id="activity">
         <div className="shell">
-          <SectionHeading number="01" title="My contribution." copy="Platform-native numbers are kept separate. Live data refreshes daily and falls back to a checked-in snapshot if an upstream service fails." />
+          <SectionHeading title="My contribution." copy="Platform-native numbers are kept separate. Live data refreshes daily and falls back to a checked-in snapshot if an upstream service fails." />
           <Suspense fallback={<ActivitySkeleton />}><ActivitySection /></Suspense>
         </div>
       </section>
@@ -58,14 +58,14 @@ export default function Home() {
       <div className="shell"><Suspense fallback={<div className="proof-strip skeleton" aria-label="Loading latest stats" />}><ProofStrip /></Suspense></div>
 
       <section className="section shell" id="work">
-        <SectionHeading number="02" title="Systems with receipts." copy="Three projects chosen for engineering depth, ownership and honest attribution—not for filling a grid." />
+        <SectionHeading title="Systems with receipts." copy="Three projects chosen for engineering depth, ownership and honest attribution—not for filling a grid." />
         <div className="projects-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
       </section>
 
       <ProjectTools />
 
       <section className="section shell workbench-section">
-        <SectionHeading number="03" title="Useful work is often shared work." />
+        <SectionHeading title="Useful work is often shared work." />
         <article className="workbench-card">
           <div className="workbench-mark"><Layers3 aria-hidden="true" /><span>WB / 07</span></div>
           <div className="workbench-copy"><h3>{workbench.title}</h3><p>{workbench.summary}</p><ul>{workbench.contributions.map((item) => <li key={item}>{item}</li>)}</ul></div>
@@ -74,7 +74,7 @@ export default function Home() {
       </section>
 
       <section className="section shell" id="experience">
-        <SectionHeading number="04" title="Early career. Serious standards." />
+        <SectionHeading title="Early career. Serious standards." />
         <div className="experience-grid">
           <article className="timeline-card"><div className="timeline-date">2025 — present</div><div><p className="timeline-org">Maharaja Agrasen Institute of Technology</p><h3>Database Team · Placement Cell</h3><p>Supporting structured placement data and internal operations while learning how reliability matters when other people depend on the system.</p></div></article>
           <article className="timeline-card"><div className="timeline-date">2024 — present</div><div><p className="timeline-org">GGSIPU</p><h3>B.Tech, Computer Science</h3><p>8.86 CGPA. Building a strong base in data structures, databases, operating systems and software engineering.</p></div></article>

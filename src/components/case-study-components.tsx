@@ -6,7 +6,7 @@ export function ArchitectureDiagram({ title, nodes }: { title: string; nodes: Ar
     <figure className="architecture">
       <figcaption><span>System map</span>{title}</figcaption>
       <div className="architecture-flow">
-        {nodes.map((node, index) => <div className="architecture-step" key={node.label}><span>{String(index + 1).padStart(2, "0")}</span><strong>{node.label}</strong><small>{node.detail}</small></div>)}
+        {nodes.map((node) => <div className="architecture-step" key={node.label}><strong>{node.label}</strong><small>{node.detail}</small></div>)}
       </div>
     </figure>
   );
@@ -17,7 +17,7 @@ export function ProjectScreenshot({ src, alt, caption }: { src: string; alt: str
 }
 
 export function DecisionGrid({ items }: { items: Array<{ decision: string; why: string }> }) {
-  return <div className="decision-grid">{items.map((item, index) => <article key={item.decision}><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.decision}</h3><p>{item.why}</p></article>)}</div>;
+  return <div className="decision-grid">{items.map((item) => <article key={item.decision}><h3>{item.decision}</h3><p>{item.why}</p></article>)}</div>;
 }
 
 export function CaseLinks({ repository, live, liveLabel = "Open live demo" }: { repository: string; live?: string; liveLabel?: string }) {
