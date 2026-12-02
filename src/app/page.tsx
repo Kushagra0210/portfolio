@@ -1,10 +1,10 @@
-import { RoleMarquee } from "@/components/role-marquee";
 import { ProjectTools } from "@/components/project-tools";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight, Database, Layers3, ShieldCheck } from "lucide-react";
 import { ActivitySection } from "@/components/activity-section";
+import { HeroProfiles } from "@/components/hero-profiles";
 import { ProjectCard } from "@/components/project-card";
 import { ProofStrip } from "@/components/proof-strip";
 import { SectionHeading } from "@/components/section-heading";
@@ -25,11 +25,7 @@ export default function Home() {
           <h1 id="hero-title" data-layout-text={`${heroLead} ${heroEmphasis}`}>
             <span>{heroLead} <em>{heroEmphasis}</em></span>
           </h1>
-          <nav className="hero-profiles" aria-label="Developer profiles">
-            <a href={profile.github} target="_blank" rel="noreferrer"><span aria-hidden="true" style={{ maskImage: "url(/icons/github.svg)" }} />GitHub</a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer"><span aria-hidden="true" style={{ maskImage: "url(/icons/linkedin.svg)" }} />LinkedIn</a>
-            <a href={profile.leetcode} target="_blank" rel="noreferrer"><span aria-hidden="true" style={{ maskImage: "url(/icons/leetcode.svg)" }} />LeetCode</a>
-          </nav>
+          <HeroProfiles />
           <div className="hero-actions">
             <a className="button primary" href="#work">View work <ArrowDown size={16} aria-hidden="true" /></a>
             <a className="button secondary" href={`mailto:${profile.email}`}>Email me <ArrowUpRight size={15} aria-hidden="true" /></a>
@@ -47,13 +43,6 @@ export default function Home() {
           <Suspense fallback={<ActivitySkeleton />}><ActivitySection /></Suspense>
         </div>
       </section>
-
-      <RoleMarquee roles={[
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Software Development Engineer",
-        "Full Stack Developer",
-      ]} />
 
       <div className="shell"><Suspense fallback={<div className="proof-strip skeleton" aria-label="Loading latest stats" />}><ProofStrip /></Suspense></div>
 
