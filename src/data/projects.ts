@@ -2,7 +2,7 @@ import { githubSnapshot, leetcodeSnapshot } from "@/data/activity-snapshots";
 import type { ProjectCaseStudy, ProofMetric } from "@/types/portfolio";
 
 export const profile = {
-  initials: "KS",
+  name: "Kushagra Saxena",
   email: "kushagrasaxena0210@gmail.com",
   location: "Delhi, India",
   github: "https://github.com/Kushagra0210",

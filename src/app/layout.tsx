@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, IBM_Plex_Mono } from "next/font/google";
+import { Manrope, IBM_Plex_Mono, Fraunces } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { EntranceMotion } from "@/components/entrance-motion";
@@ -9,6 +9,7 @@ import "./globals.css";
 
 const sans = Manrope({ variable: "--font-sans-source", subsets: ["latin"], display: "swap" });
 const mono = IBM_Plex_Mono({ variable: "--font-mono-source", subsets: ["latin"], weight: ["400", "500"], preload: false, display: "swap" });
+const display = Fraunces({ variable: "--font-display-source", subsets: ["latin"], display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     knowsAbout: ["Backend development", "TypeScript", "PostgreSQL", "Python", "Data structures and algorithms"],
   };
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}>
       <body>
         <ThemeProvider><SiteHeader /><EntranceMotion>{children}<SiteFooter /></EntranceMotion></ThemeProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
