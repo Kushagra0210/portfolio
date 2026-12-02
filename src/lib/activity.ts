@@ -1,7 +1,10 @@
 import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import { z } from "zod";
-import { githubSnapshot, leetcodeSnapshot } from "@/data/activity-snapshots";
+import { githubBestDaySnapshot, githubSnapshot, leetcodeSnapshot } from "@/data/activity-snapshots";
 import type { ActivityDay, ActivitySummary } from "@/types/portfolio";
+
+const githubContributionsUrl = "https://github-contributions-api.jogruber.de/v4/Kushagra0210";
 
 const githubResponseSchema = z.object({
   total: z.record(z.string(), z.number()),
@@ -58,7 +61,7 @@ export function normalizeGitHubDays(days: Array<{ date: string; count: number; l
 
 const fetchGitHub = unstable_cache(async (year: number): Promise<ActivitySummary> => {
   try {
-    const response = await fetch(`https://github-contributions-api.jogruber.de/v4/Kushagra0210?y=${year}`, { signal: AbortSignal.timeout(6000) });
+    const response = await fetch(`${githubContributionsUrl}?y=${year}`, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) throw new Error(`GitHub activity returned ${response.status}`);
     const data = githubResponseSchema.parse(await response.json());
     const days = normalizeGitHubDays(data.contributions);
@@ -77,7 +80,21 @@ const fetchGitHub = unstable_cache(async (year: number): Promise<ActivitySummary
   }
 }, ["github-activity"], { revalidate: 3600 });
 
-const fetchLeetCode = unstable_cache(async (year: number): Promise<ActivitySummary> => {
+export async function getGitHubBestDay(): Promise<number> {
+  try {
+    const response = await fetch(githubContributionsUrl, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok) return githubBestDaySnapshot;
+    const { contributions } = githubResponseSchema.parse(await response.json());
+    return contributions.reduce((best, day) => Math.max(best, day.count), githubBestDaySnapshot);
+  } catch {
+    return githubBestDaySnapshot;
+  }
+}
+
+const fetchLeetCode = cache(unstable_cache(async (year: number): Promise<ActivitySummary> => {
   try {
     const response = await fetch("https://leetcode.com/graphql", {
       method: "POST",
@@ -109,7 +126,12 @@ const fetchLeetCode = unstable_cache(async (year: number): Promise<ActivitySumma
   } catch {
     return leetcodeSnapshot;
   }
-}, ["leetcode-activity"], { revalidate: 3600 });
+}, ["leetcode-activity"], { revalidate: 3600 }));
+
+export async function getLeetCodePeakRating(): Promise<number | undefined> {
+  const activity = await fetchLeetCode(new Date().getUTCFullYear());
+  return activity.highestContestRating ?? leetcodeSnapshot.highestContestRating;
+}
 
 export async function getActivity(): Promise<[ActivitySummary, ActivitySummary]> {
   const year = new Date().getUTCFullYear();

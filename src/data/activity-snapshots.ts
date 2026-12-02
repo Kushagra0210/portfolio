@@ -1,5 +1,8 @@
 import type { ActivitySummary } from "@/types/portfolio";
 
+// Verified against the complete public contribution history on 2026-12-02.
+export const githubBestDaySnapshot = 13;
+
 export const githubSnapshot: ActivitySummary = {
   "platform": "github",
   "label": "GitHub",

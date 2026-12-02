@@ -352,9 +352,71 @@ a.proof-item:hover { background: var(--paper-raised); }
 }
 
 .hero-profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-.hero-profiles a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-raised); font-size: .8rem; font-weight: 600; }
-.hero-profiles a:hover, .hero-profiles a:focus-visible { color: var(--accent); border-color: currentColor; }
-.hero-profiles span { width: 16px; height: 16px; background: currentColor; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
+.hero-profile-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-raised); font-size: .8rem; font-weight: 600; }
+.hero-profile-name { display: inline-flex; align-items: center; gap: 7px; opacity: calc(1 - var(--profile-reveal, 0)); }
+.hero-profile-icon { flex: none; width: 16px; height: 16px; background: currentColor; mask: center / contain no-repeat; }
+.hero-profile-link:not(.hero-profile-link-record):is(:hover, :focus-visible) { color: var(--accent); border-color: currentColor; }
+.hero-profile-link-record:focus-visible { --profile-reveal: 1; }
+.hero-profile-record {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  overflow: hidden;
+  border: 1px solid var(--record-border);
+  border-radius: inherit;
+  background: var(--record-bg);
+  color: var(--record-ink);
+  opacity: var(--profile-reveal, 0);
+  pointer-events: none;
+}
+.hero-profile-link[data-platform="github"] {
+  --record-border: #2d6949;
+  --record-bg: linear-gradient(112deg, #101c16 32%, #193e2b);
+  --record-ink: #dcffea;
+}
+.hero-profile-link[data-platform="leetcode"] {
+  --record-border: #a25230;
+  --record-bg: radial-gradient(ellipse at 88% 114%, #b33d0c, #552209 46%, #28160f 76%);
+  --record-ink: #fff1d7;
+}
+.hero-profile-link[data-platform="github"] .hero-profile-record::before {
+  content: "";
+  position: absolute;
+  inset: 4px -2px 3px auto;
+  width: 52px;
+  background: radial-gradient(at 88% 46%, #5be08f 8%, #2c7750 42%, transparent 78%);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px), repeating-linear-gradient(#000 0 5px, transparent 5px 8px);
+  mask-composite: intersect;
+  opacity: .65;
+}
+.hero-profile-flame {
+  position: absolute;
+  inset: auto -3px -9px auto;
+  width: 49px;
+  height: 49px;
+  color: #ff9a50;
+  fill: #ed551c;
+  opacity: .85;
+}
+.hero-profile-stat { position: relative; display: grid; gap: 3px; line-height: 1; white-space: nowrap; }
+.hero-profile-stat > span { font-size: .625rem; }
+.hero-profile-stat strong { display: flex; align-items: baseline; gap: 3px; font-size: 1rem; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.hero-profile-stat small { font-size: .625rem; font-weight: 600; letter-spacing: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-profile-link-record:hover { --profile-reveal: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-profile-link-record :is(.hero-profile-name, .hero-profile-record) { transition: opacity var(--profile-duration, 125ms) cubic-bezier(.23,1,.32,1); }
+  .hero-profile-link-record:hover { --profile-duration: 160ms; }
+  .hero-profile-link-record:focus-visible { --profile-duration: 0ms; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-profile-link-record { transition: transform 125ms cubic-bezier(.23,1,.32,1); }
+  .hero-profile-link-record:active { transform: scale(.97); }
+}
 .hero-copy h1 { text-wrap: balance; }
 
 .project-tools {
