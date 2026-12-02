@@ -416,13 +416,19 @@ export function CylinderCarousel({
     const step = () => {
       if (!draggingRef.current && !glideRef.current) {
         // Decreasing scroll moves the icons from left to right.
-        glideTo(Math.round(scroll.get()) - 1, 0);
+        glideRef.current = animate(scroll, Math.round(scroll.get()) - 1, {
+          duration: 1.25,
+          ease: "easeInOut",
+          onComplete: () => {
+            glideRef.current = null;
+          },
+        });
       }
       timer = window.setTimeout(step, autoRotateInterval);
     };
     timer = window.setTimeout(step, 500);
     return () => window.clearTimeout(timer);
-  }, [autoRotate, autoRotateInterval, reduce, count, scroll, glideTo]);
+  }, [autoRotate, autoRotateInterval, reduce, count, scroll]);
 
   const stageHeight = height ?? size + arc;
 
