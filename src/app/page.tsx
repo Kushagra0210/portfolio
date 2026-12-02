@@ -41,6 +41,13 @@ export default function Home() {
         <div className="hero-note"><span>Currently</span><p>Studying Computer Science at MAIT and looking for a Backend / SDE internship.</p></div>
       </section>
 
+      <section className="section activity-section" id="activity">
+        <div className="shell">
+          <SectionHeading number="01" title="My contribution." copy="Platform-native numbers are kept separate. Live data refreshes daily and falls back to a checked-in snapshot if an upstream service fails." />
+          <Suspense fallback={<ActivitySkeleton />}><ActivitySection /></Suspense>
+        </div>
+      </section>
+
       <RoleMarquee roles={[
         "AI/ML Engineer",
         "Software Engineer",
@@ -51,18 +58,11 @@ export default function Home() {
       <div className="shell"><Suspense fallback={<div className="proof-strip skeleton" aria-label="Loading latest stats" />}><ProofStrip /></Suspense></div>
 
       <section className="section shell" id="work">
-        <SectionHeading number="01" title="Systems with receipts." copy="Three projects chosen for engineering depth, ownership and honest attribution—not for filling a grid." />
+        <SectionHeading number="02" title="Systems with receipts." copy="Three projects chosen for engineering depth, ownership and honest attribution—not for filling a grid." />
         <div className="projects-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
       </section>
 
       <ProjectTools />
-
-      <section className="section activity-section" id="activity">
-        <div className="shell">
-          <SectionHeading number="02" title="Consistency, made visible." copy="Platform-native numbers are kept separate. Live data refreshes daily and falls back to a checked-in snapshot if an upstream service fails." />
-          <Suspense fallback={<ActivitySkeleton />}><ActivitySection /></Suspense>
-        </div>
-      </section>
 
       <section className="section shell workbench-section">
         <SectionHeading number="03" title="Useful work is often shared work." />

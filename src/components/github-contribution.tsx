@@ -74,6 +74,7 @@ type LocalScrollHoverAreaProps = Readonly<
     viewportClassName?: string;
     axis?: ScrollAxis;
     viewportLabel?: string;
+    initialScrollKey?: number;
   } & React.ComponentPropsWithoutRef<"div">
 >;
 
@@ -82,10 +83,17 @@ const LocalScrollHoverArea = forwardRef<
   LocalScrollHoverAreaProps
 >(
   (
-    { className, viewportClassName, children, axis = "y", viewportLabel, ...props },
+    { className, viewportClassName, children, axis = "y", viewportLabel, initialScrollKey, ...props },
     ref,
   ) => {
     const viewportRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+      const viewport = viewportRef.current;
+      const june = viewport?.querySelector<HTMLElement>('[data-month="Jun"]');
+      if (viewport && june) {
+        viewport.scrollLeft = june.getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft;
+      }
+    }, [initialScrollKey]);
     const [vertical, setVertical] = useState<ThumbMetrics>({
       size: 0,
       offset: 0,
@@ -621,6 +629,7 @@ export const GithubContributionCard = forwardRef<
 
         <LocalScrollHoverArea
           axis="x"
+          initialScrollKey={selectedYear}
           className="w-full"
           viewportLabel={`${unitLabel} heatmap for ${selectedYear}; scroll horizontally to see every week`}
         >
@@ -629,6 +638,7 @@ export const GithubContributionCard = forwardRef<
               {monthLabels.map(({ label, week }) => (
                 <span
                   key={`${label}-${week}`}
+                  data-month={label}
                   className="absolute top-0 text-[10px] text-[var(--muted)]"
                   style={{ left: `calc((var(--gh-cell) + ${GAP}px) * ${week})` }}
                 >
