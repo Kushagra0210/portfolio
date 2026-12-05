@@ -183,7 +183,7 @@ a.proof-item:focus-visible svg { opacity: 1; }
 .project-case svg { transition: transform .18s ease-out; }
 .project-case:hover svg { transform: translateX(2px); }
 
-.activity-section { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--paper-raised) 45%, transparent); }
+.activity-section { border-block-start: 1px solid var(--line); background: color-mix(in srgb, var(--paper-raised) 45%, transparent); }
 .activity-grid-wrap { display: grid; gap: 14px; }
 .activity-card { border: 1px solid var(--line); padding: 28px; background: var(--paper-raised); min-width: 0; }
 .activity-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
