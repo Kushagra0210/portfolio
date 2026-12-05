@@ -87,19 +87,22 @@ export const projects: ProjectCaseStudy[] = [
 export const proofMetrics: ProofMetric[] = [
   {
     label: "GitHub",
-    value: `${githubSnapshot.total} contributions`,
+    value: githubSnapshot.total,
+    unit: "contributions",
     detail: `${githubSnapshot.activeDays} active days in ${githubSnapshot.year}`,
     href: profile.github,
   },
   {
     label: "LeetCode",
-    value: `${leetcodeSnapshot.total} solved`,
-    detail: "",
+    value: leetcodeSnapshot.total,
+    unit: "solved",
+    detail: leetcodeSnapshot.highestContestRating ? `Peak contest rating ${leetcodeSnapshot.highestContestRating}` : "",
     href: profile.leetcode,
   },
   {
     label: "Academics",
-    value: "8.86 CGPA",
+    value: 8.86,
+    unit: "CGPA",
     detail: "B.Tech CSE · MAIT / GGSIPU",
   },
 ];

@@ -24,7 +24,8 @@ export interface ActivitySummary {
 
 export interface ProofMetric {
   label: string;
-  value: string;
+  value: number;
+  unit: string;
   detail: string;
   href?: string;
 }
